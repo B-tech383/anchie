@@ -23,13 +23,9 @@ export default function Navbar() {
   }, []);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
     setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    // Let the native anchor behavior handle the scrolling
+    // Only prevent default if we want custom behavior
   };
 
   return (
